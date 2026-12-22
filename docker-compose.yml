@@ -1,0 +1,39 @@
+services:
+  ticketing:
+    build: .
+    image: it-ticketing-system:1.0.3
+    container_name: it-ticketing-system
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8080
+      DATA_DIR: /data
+      OLLAMA_MODEL: qwen2.5:0.5b
+      OLLAMA_URL: http://ollama:11434
+      ADMIN_USERNAME: admin
+      ADMIN_EMAIL: admin@company.local
+      ADMIN_PASSWORD: admin
+      BACKUP_DIR: /backups
+      BACKUP_TIME: ${BACKUP_TIME:-02:00}
+      BACKUP_RETENTION: ${BACKUP_RETENTION:-14}
+      HEALTH_ALERT_EMAIL: ${HEALTH_ALERT_EMAIL:-}
+      HEALTH_ALERT_WEBHOOK: ${HEALTH_ALERT_WEBHOOK:-}
+    volumes:
+      - ./data:/data
+      - ./backups:/backups
+    depends_on:
+      - ollama
+
+  # Ollama runs beside ticketing so Docker does not depend on Windows host networking.
+  ollama:
+    image: ollama/ollama:latest
+    container_name: it-ticketing-ollama
+    restart: unless-stopped
+    # No host port needed. Ticketing reaches Ollama internally, avoiding conflict with Windows Ollama on 11434.
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  ollama-data:
