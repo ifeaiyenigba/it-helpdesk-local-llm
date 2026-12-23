@@ -40,4 +40,3 @@ Python standard library, SQLite, HTML/CSS/vanilla JavaScript, Ollama (optional),
 ## Security
 
 Run on LAN/VPN only. Do not port-forward port 8080.
-## Screenshots
