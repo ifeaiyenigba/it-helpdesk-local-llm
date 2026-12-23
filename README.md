@@ -4,6 +4,20 @@ Local-first IT ticketing for office networks. Staff send requests without accoun
 
 Version: 1.0.3
 
+## Screenshots
+
+### Staff request
+
+![Staff request](screenshots/01-staff-request.png)
+
+### Smart Fill
+
+![SmartFill](screenshots/02-smart-fill.png)
+
+### Dashboard and reports 
+
+![Dashboard](screenshots/03-dashboard-reports.png)
+
 ## Features
 
 - Picture-tile intake and 3-click submission
@@ -26,3 +40,4 @@ Python standard library, SQLite, HTML/CSS/vanilla JavaScript, Ollama (optional),
 ## Security
 
 Run on LAN/VPN only. Do not port-forward port 8080.
+## Screenshots
